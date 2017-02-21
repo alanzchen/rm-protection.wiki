@@ -43,7 +43,19 @@ protect file1 file2 directory1 directory2
 
 For example, if you want to protect your database directory `db`, you should run `protect db` . It will prompt to ask you for a question and an answer.
 
-Later on, when you try to `rm-p` this directory, you will be asked to enter the right answer to proceed. Note that if you use the orginal `rm`, it will remove 
+After that, when you try to `rm-p` this directory, you will be asked to enter the right answer to proceed.
+
+From version 0.1.2 on, `protect` can protect directories "recursively" by adding `-R`. When you delete `/home/user/Documents/file`, if `Documents` is protected "recursively", `rm-p` will prompt to ask. However, if `Documents` protected but not "recursively" protected, `rm-p` will only display an warning message without prompting.
+
+For example,
+
+```Shell
+protect file1 file2 -R -- -file -directory
+```
+
+Arguments start with `-` will be escaped after `--`.
+
+Under the hood, `protect -R` adds a mark `R` at the third line of the protection file. It does not actually recursively create a protection file for each single file inside the directory. Instead, `rm-p` will check if any of the parent directories is protected when evaluating an argument.
 
 ## rm-p
 
