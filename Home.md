@@ -41,9 +41,9 @@ Before you can feel safer when using `rm`, you will need to `protect` your files
 protect file1 file2 directory1 directory2
 ```
 
-For example, if you want to protect your database directory `db`, you should run `protect db` . It will prompt to ask you for a question and an answer.
+For example, if you want to protect your database directory `db`, you should run `protect db`. It will prompt to ask you for a question and an answer.
 
-After that, when you try to `rm-p` this directory, you will be asked to enter the right answer to proceed.
+From then on, when you try to `rm-p` this directory, you will be asked to enter the right answer to proceed.
 
 From version 0.1.2 on, `protect` can protect directories "recursively" by adding `-R`. When you delete `/home/user/Documents/file`, if `Documents` is protected "recursively", `rm-p` will prompt to ask. However, if `Documents` protected but not "recursively" protected, `rm-p` will only display an warning message without prompting.
 
@@ -66,7 +66,7 @@ rm-p -rf file1 file2 file3 dir1 dir2
 rm-p -rfi -- --file
 ```
 
-To prevent yourself from removing protected file in daily operation, **make sure you have alias set in `.profile` or `.bashrc` or equivlents**.
+To prevent yourself from removing protected file in daily operation, **make sure you have alias set in `.profile` or `.bashrc` or equivalents**.
 
 `rm-p` does not try to catch errors in advance. For example, `rm-p ..` will still be passed to `rm`, which will then raise an error.
 
